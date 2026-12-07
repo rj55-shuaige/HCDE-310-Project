@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow Compare | Washington Ski Resorts</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1>Snow Compare</h1>
+            <p>Compare snow conditions across Washington ski resorts.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="selection-section">
+            <h2>Choose Your Resorts</h2>
+            <p>Select the resorts you want to compare.</p>
+
+            <div id="resort-list" class="resort-list">
+                <p>Loading resorts...</p>
+            </div>
+
+            <div class="selection-actions">
+                <button id="compare-button">Compare Resorts</button>
+                <button id="save-button" class="secondary-button">Save Comparison</button>
+            </div>
+            <p id="selection-message" class="message"></p>
+        </section>
+
+        <section class="results-section">
+            <h2>Comparison Results</h2>
+            <div id="comparison-results">
+                <p>Select resorts above to see their conditions.</p>
+            </div>
+        </section>
+
+        <section class="saved-section">
+            <h2>Saved Comparisons</h2>
+            <div id="saved-comparisons">
+                <p>No saved comparisons yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

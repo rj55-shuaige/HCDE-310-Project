@@ -1,0 +1,125 @@
+
+{
+  "resorts": [
+    {
+      "id": "crystal",
+      "name": "Crystal Mountain",
+      "region": "South Cascades",
+      "latitude": 46.933481,
+      "longitude": -121.478653,
+      "snotel": {
+        "station_name": "Morse Lake",
+        "station_triplet": "642:WA:SNTL",
+        "latitude": 46.91,
+        "longitude": -121.48,
+        "elevation_ft": 5400,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "stevens",
+      "name": "Stevens Pass",
+      "region": "Central Cascades",
+      "latitude": 47.745099,
+      "longitude": -121.089175,
+      "snotel": {
+        "station_name": "Stevens Pass",
+        "station_triplet": "791:WA:SNTL",
+        "latitude": 47.75,
+        "longitude": -121.09,
+        "elevation_ft": 3940,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "snoqualmie",
+      "name": "The Summit at Snoqualmie",
+      "region": "Central Cascades",
+      "latitude": 47.420219,
+      "longitude": -121.421077,
+      "snotel": {
+        "station_name": "Olallie Meadows",
+        "station_triplet": "672:WA:SNTL",
+        "latitude": 47.37,
+        "longitude": -121.44,
+        "elevation_ft": 4010,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "mt_baker",
+      "name": "Mt. Baker",
+      "region": "North Cascades",
+      "latitude": 48.858871,
+      "longitude": -121.655069,
+      "snotel": {
+        "station_name": "Wells Creek",
+        "station_triplet": "909:WA:SNTL",
+        "latitude": 48.87,
+        "longitude": -121.79,
+        "elevation_ft": 4040,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "mission",
+      "name": "Mission Ridge",
+      "region": "Central Washington",
+      "latitude": 47.285794,
+      "longitude": -120.408743,
+      "snotel": {
+        "station_name": "Upper Wheeler",
+        "station_triplet": "841:WA:SNTL",
+        "latitude": 47.29,
+        "longitude": -120.37,
+        "elevation_ft": 4330,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "white_pass",
+      "name": "White Pass",
+      "region": "South Cascades",
+      "latitude": 46.637795,
+      "longitude": -121.391564,
+      "snotel": {
+        "station_name": "White Pass E.S.",
+        "station_triplet": "863:WA:SNTL",
+        "latitude": 46.64,
+        "longitude": -121.38,
+        "elevation_ft": 4440,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "49_north",
+      "name": "49 Degrees North",
+      "region": "Northeast Washington",
+      "latitude": 48.293287,
+      "longitude": -117.569958,
+      "snotel": {
+        "station_name": "Bunchgrass Meadows",
+        "station_triplet": "376:WA:SNTL",
+        "latitude": 48.69,
+        "longitude": -117.18,
+        "elevation_ft": 5020,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    },
+    {
+      "id": "mt_spokane",
+      "name": "Mt. Spokane",
+      "region": "Northeast Washington",
+      "latitude": 47.922828,
+      "longitude": -117.100258,
+      "snotel": {
+        "station_name": "Quartz Peak",
+        "station_triplet": "707:WA:SNTL",
+        "latitude": 47.88,
+        "longitude": -117.09,
+        "elevation_ft": 4710,
+        "elements": ["SNWD", "WTEQ"]
+      }
+    }
+  ]
+}
