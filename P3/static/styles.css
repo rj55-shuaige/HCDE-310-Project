@@ -784,3 +784,631 @@ footer {
 
 }
 
+
+/* ========================================
+   P3 UPDATE — RESORT COLOR IDENTITY
+======================================== */
+
+.resort-option {
+    --resort-color: #2563b5;
+    --resort-tint: #edf4fd;
+}
+
+
+/* Gondola default color */
+
+.resort-option span {
+    border-color: var(--resort-color);
+
+    background: linear-gradient(
+        180deg,
+        var(--resort-color) 0 23px,
+        #ffffff 23px
+    );
+}
+
+
+/* Gondola windows */
+
+.resort-option span::after {
+    background: linear-gradient(
+        90deg,
+        #d7ecf8 0 46%,
+        var(--resort-color) 46% 54%,
+        #d7ecf8 54%
+    );
+}
+
+
+/* Hover */
+
+.resort-option:hover span {
+    border-color: var(--resort-color);
+
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 8px 20px #102e4755;
+}
+
+
+/* Selected gondola */
+
+.resort-option input:checked + span {
+    background: var(--resort-color);
+    border-color: #ffffff;
+    color: #ffffff;
+
+    animation: none;
+
+    box-shadow:
+        0 0 0 3px var(--resort-color),
+        0 8px 20px #102e4755;
+}
+
+
+/* Selected gondola windows */
+
+.resort-option input:checked + span::after {
+    background: linear-gradient(
+        90deg,
+        #e5f8ff 0 46%,
+        var(--resort-color) 46% 54%,
+        #e5f8ff 54%
+    );
+}
+
+
+/* Selected checkmark */
+
+.resort-option:has(input:checked)::after {
+    content: "✓";
+
+    position: absolute;
+    top: 15px;
+    right: -7px;
+
+    width: 24px;
+    height: 24px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    background: var(--resort-color);
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   RESULTS AREA
+======================================== */
+
+#comparison-results {
+    display: block;
+}
+
+.results-section {
+    background: #f8fbfe;
+}
+
+.results-section > h2 {
+    font-size: 1.8rem;
+    letter-spacing: -0.025em;
+}
+
+.resort-results-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+
+    gap: 20px;
+
+    align-items: start;
+}
+
+
+/* ========================================
+   SNOWFALL COMPARISON CHART
+======================================== */
+
+.snowfall-chart {
+    background: #ffffff;
+
+    padding: 26px;
+    margin: 0 0 26px;
+
+    border: 1px solid #dce7ef;
+    border-radius: 18px;
+
+    box-shadow: 0 4px 16px #17324d08;
+}
+
+.chart-title {
+    margin: 0 0 4px;
+
+    font-size: 1.4rem;
+    color: #17324d;
+
+    letter-spacing: -0.02em;
+}
+
+.chart-subtitle {
+    margin: 0 0 24px;
+
+    font-size: 0.87rem;
+    color: #647b8e;
+}
+
+.chart-row {
+    margin-bottom: 19px;
+}
+
+.chart-row-heading {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 8px;
+}
+
+.chart-resort-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #243447;
+    font-weight: 600;
+    font-size: 0.94rem;
+}
+
+.resort-color-dot {
+    width: 11px;
+    height: 11px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--resort-color);
+}
+
+.chart-value {
+    color: var(--resort-color);
+
+    font-size: 1rem;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.snowfall-bar-track {
+    height: 25px;
+
+    background: #edf2f6;
+
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.snowfall-bar {
+    height: 100%;
+
+    background: var(--resort-color);
+
+    border-radius: 6px;
+
+    transform-origin: left;
+
+    animation: growBar 0.8s ease-out both;
+}
+
+@keyframes growBar {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.unavailable-track {
+    background: repeating-linear-gradient(
+        45deg,
+        #edf2f6,
+        #edf2f6 7px,
+        #e2e9ef 7px,
+        #e2e9ef 14px
+    );
+}
+
+.chart-note {
+    margin: 22px 0 0;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #e5edf3;
+
+    color: #647b8e;
+
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   RESORT WEATHER CARD
+======================================== */
+
+.resort-card {
+    padding: 0;
+
+    margin: 0;
+
+    background: #ffffff;
+
+    border: 1px solid #dce7ef;
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 16px #17324d0a;
+
+    --resort-color: #2563b5;
+    --resort-tint: #edf4fd;
+}
+
+
+/* Colored header */
+
+.resort-card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 22px;
+
+    background: var(--resort-color);
+
+    color: white;
+}
+
+.mountain-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #ffffff24;
+
+    font-size: 1.5rem;
+
+    color: white;
+}
+
+.resort-header-text {
+    min-width: 0;
+}
+
+.resort-card-header h3 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 1.35rem;
+
+    letter-spacing: -0.025em;
+}
+
+.resort-card-header .station-info {
+    margin: 4px 0 0;
+
+    color: #ffffffed;
+
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.resort-card-content {
+    padding: 20px;
+}
+
+.resort-card-content h4 {
+    margin: 0 0 14px;
+
+    font-size: 1rem;
+
+    color: #17324d;
+}
+
+
+/* ========================================
+   THREE-DAY FORECAST
+======================================== */
+
+.forecast-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin: 0;
+}
+
+.forecast-day {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    text-align: center;
+
+    padding: 14px 6px;
+
+    background: var(--resort-tint);
+
+    border: 1px solid #17324d0b;
+    border-radius: 12px;
+
+    min-width: 0;
+}
+
+.forecast-day .forecast-date {
+    display: block;
+
+    margin: 0 0 12px;
+
+    color: #243447;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.weather-icon {
+    color: var(--resort-color);
+
+    font-size: 2.8rem;
+    line-height: 1.15;
+
+    margin-bottom: 8px;
+}
+
+.snowfall-value {
+    font-size: clamp(1.15rem, 2vw, 1.65rem);
+
+    font-weight: 800;
+    letter-spacing: -0.045em;
+
+    line-height: 1.25;
+
+    color: var(--resort-color);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.weather-label {
+    font-size: 0.7rem;
+
+    color: #5c7184;
+
+    line-height: 1.4;
+
+    margin-top: 4px;
+}
+
+.temperature-value {
+    width: 100%;
+
+    margin-top: 13px;
+    padding-top: 12px;
+
+    border-top: 1px solid #17324d15;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    color: #243447;
+}
+
+.wind-value {
+    margin-top: 12px;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    color: #38566d;
+}
+
+
+/* ========================================
+   OBSERVED SNOWPACK
+======================================== */
+
+.resort-card-content .snowpack-title {
+    margin-top: 24px;
+}
+
+.snowpack-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.snowpack-metric {
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--resort-tint);
+
+    border: 1px solid #17324d0b;
+}
+
+.metric-icon {
+    color: var(--resort-color);
+
+    font-size: 1.7rem;
+
+    line-height: 1;
+
+    margin-bottom: 9px;
+}
+
+.metric-label {
+    color: #536c80;
+
+    font-size: 0.76rem;
+
+    font-weight: 600;
+
+    min-height: 34px;
+}
+
+.metric-value {
+    margin-top: 6px;
+
+    color: var(--resort-color);
+
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+
+    font-weight: 800;
+
+    letter-spacing: -0.045em;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-date {
+    margin-top: 6px;
+
+    color: #647b8e;
+
+    font-size: 0.7rem;
+}
+
+.resort-card-content .snowpack-note {
+    margin: 18px 0 0;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #e4edf4;
+
+    font-size: 0.75rem;
+
+    color: #647b8e;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 760px) {
+    .resort-results-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .snowfall-chart {
+        padding: 18px;
+    }
+
+    .chart-title {
+        font-size: 1.2rem;
+    }
+
+    .resort-card-header {
+        padding: 18px;
+    }
+
+    .resort-card-content {
+        padding: 14px;
+    }
+
+    .forecast-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 6px;
+    }
+
+    .forecast-day {
+        padding: 12px 5px;
+    }
+
+    .forecast-day .forecast-date {
+        font-size: 0.73rem;
+    }
+
+    .weather-icon {
+        font-size: 2.2rem;
+    }
+
+    .weather-label {
+        font-size: 0.65rem;
+    }
+
+    .snowpack-metric {
+        padding: 12px;
+    }
+
+    .resort-option:has(input:checked)::after {
+        top: 0;
+        right: -5px;
+    }
+}
+
+@media (max-width: 380px) {
+    .forecast-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .snowpack-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall-bar {
+        animation: none;
+    }
+}
+/* ========================================
+   AUTO-SCROLL TO COMPARISON RESULTS
+======================================== */
+
+.results-section {
+    scroll-margin-top: 24px;
+}
