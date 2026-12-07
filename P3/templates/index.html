@@ -7,45 +7,142 @@
     <title>Snow Compare | Washington Ski Resorts</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
+
 <body>
-    <header class="site-header">
-        <div class="header-content">
-            <h1>Snow Compare</h1>
-            <p>Compare snow conditions across Washington ski resorts.</p>
+
+    <header class="hero">
+
+        <nav class="topbar">
+            <a class="brand" href="#">SNOW / COMPARE</a>
+            <a href="#saved-section">Saved comparisons</a>
+        </nav>
+
+        <div class="hero-content">
+            <p class="eyebrow">WASHINGTON STATE · 8 RESORTS</p>
+
+            <h1>Find your next snow day.</h1>
+
+            <p>
+                Pick your mountains. Compare the next three days
+                of weather and observed snowpack.
+            </p>
         </div>
+
+        <section class="mountain-scene" aria-labelledby="choose-title">
+
+            <h2 id="choose-title">Choose your resorts</h2>
+
+            <p class="hint">
+                Click a gondola to select or deselect a resort.
+            </p>
+
+            <div class="lift-stage">
+
+                <svg class="cables"
+                     viewBox="0 0 1000 420"
+                     preserveAspectRatio="none"
+                     aria-hidden="true">
+
+                    <path d="M45 22 L955 182 M45 192 L955 352"
+                          fill="none"
+                          stroke="#e7f5ff"
+                          stroke-width="7"
+                          vector-effect="non-scaling-stroke"/>
+
+                    <path d="M45 22 L955 182 M45 192 L955 352"
+                          fill="none"
+                          stroke="#23445c"
+                          stroke-width="3"
+                          vector-effect="non-scaling-stroke"/>
+
+                    <g fill="#23445c"
+                       stroke="#e7f5ff"
+                       stroke-width="2">
+
+                        <circle cx="45" cy="22" r="6"/>
+                        <circle cx="955" cy="182" r="6"/>
+                        <circle cx="45" cy="192" r="6"/>
+                        <circle cx="955" cy="352" r="6"/>
+
+                    </g>
+
+                </svg>
+
+                <div id="resort-list" class="resort-gondola-grid">
+                    <p>Loading resorts...</p>
+                </div>
+
+            </div>
+
+            <div class="hero-actions">
+
+                <button id="compare-button" type="button">
+                    Compare Resorts
+                </button>
+
+                <button id="save-button"
+                        type="button"
+                        class="secondary-button">
+                    Save Comparison
+                </button>
+
+            </div>
+
+            <p id="selection-message"
+               class="message"
+               role="status"
+               aria-live="polite">
+            </p>
+
+        </section>
+
     </header>
 
+
     <main class="container">
-        <section class="selection-section">
-            <h2>Choose Your Resorts</h2>
-            <p>Select the resorts you want to compare.</p>
 
-            <div id="resort-list" class="resort-list">
-                <p>Loading resorts...</p>
-            </div>
+        <section class="glass-panel results-section"
+                 aria-labelledby="results-title">
 
-            <div class="selection-actions">
-                <button id="compare-button">Compare Resorts</button>
-                <button id="save-button" class="secondary-button">Save Comparison</button>
-            </div>
-            <p id="selection-message" class="message"></p>
-        </section>
+            <h2 id="results-title">Comparison Results</h2>
 
-        <section class="results-section">
-            <h2>Comparison Results</h2>
-            <div id="comparison-results">
+            <p class="muted">
+                3-day forecast and observed snowpack for your selected mountains.
+            </p>
+
+            <div id="comparison-results" aria-live="polite">
                 <p>Select resorts above to see their conditions.</p>
             </div>
+
         </section>
 
-        <section class="saved-section">
-            <h2>Saved Comparisons</h2>
+
+        <section id="saved-section"
+                 class="glass-panel saved-section"
+                 aria-labelledby="saved-title">
+
+            <h2 id="saved-title">Saved Comparisons</h2>
+
+            <p class="muted">
+                Revisit your favorite resort combinations with updated data.
+            </p>
+
             <div id="saved-comparisons">
                 <p>No saved comparisons yet.</p>
             </div>
+
         </section>
+
     </main>
 
+
+    <footer>
+        Snow Compare · Weather and snowpack are provided by
+        Open-Meteo and NRCS SNOTEL.
+    </footer>
+
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+
 </body>
 </html>
+
